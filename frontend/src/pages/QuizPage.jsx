@@ -99,19 +99,29 @@ const QuizPage = () => {
   const handleSubmit = async () => {
     setSubmitting(true);
     try {
+      console.log('=== Quiz Submission Debug ===');
+      console.log('Quiz data:', quiz);
+      console.log('Current answers:', answers);
+      
       const answerSubmissions = quiz.questions.map(question => ({
         question_id: question.id,
         user_answer: answers[question.id] || ''
       }));
-
+      
+      console.log('Answer submissions being sent:', answerSubmissions);
+      
       const response = await quizService.submitQuiz(quiz.id, {
         quiz_id: quiz.id,
         answers: answerSubmissions
       });
-
+      
+      console.log('Submission response:', response);
       navigate(`/results/${quiz.id}`, { state: { results: response.data } });
     } catch (err) {
-      console.error('Error submitting quiz:', err);
+      console.error('=== Quiz Submission Error ===');
+      console.error('Error:', err);
+      console.error('Error response:', err.response);
+      console.error('Error message:', err.message);
       setError('Failed to submit quiz: ' + (err.response?.data?.detail || err.message || 'Please try again'));
       setSubmitting(false);
     }
@@ -127,9 +137,21 @@ const QuizPage = () => {
 
   if (error) {
     return (
-      <Box sx={{ py: 4, textAlign: 'center' }}>
-        <Alert severity="error">{error}</Alert>
-        <Button variant="contained" onClick={() => window.location.reload()} sx={{ mt: 2 }}>
+      <Box sx={{ py: 4, textAlign: 'center' }} className="fade-in">
+        <Alert severity="error" sx={{ background: 'rgba(239, 68, 68, 0.2)', backdropFilter: 'blur(10px)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#E5E7EB' }}>{error}</Alert>
+        <Button 
+          variant="contained" 
+          onClick={() => window.location.reload()} 
+          sx={{ 
+            mt: 2, 
+            background: 'linear-gradient(45deg, #4F46E5, #06B6D4)', 
+            color: 'white',
+            '&:hover': {
+              transform: 'translateY(-2px)',
+              boxShadow: '0 8px 25px rgba(79, 70, 229, 0.4)',
+            }
+          }}
+        >
           Retry
         </Button>
       </Box>
@@ -138,9 +160,9 @@ const QuizPage = () => {
 
   if (!quiz || !quiz.questions || quiz.questions.length === 0) {
     return (
-      <Box sx={{ py: 4, textAlign: 'center' }}>
-        <Typography variant="h6">Quiz not found or has no questions</Typography>
-        <Typography variant="body1" sx={{ mt: 2 }}>Quiz data: {JSON.stringify(quiz)}</Typography>
+      <Box sx={{ py: 4, textAlign: 'center' }} className="fade-in">
+        <Typography variant="h6" sx={{ color: '#E5E7EB' }}>Quiz not found or has no questions</Typography>
+        <Typography variant="body1" sx={{ mt: 2, color: '#D1D5DB' }}>Quiz data: {JSON.stringify(quiz)}</Typography>
       </Box>
     );
   }
@@ -157,17 +179,28 @@ const QuizPage = () => {
       };
 
   return (
-    <Box sx={{ py: 4 }}>
-      <Typography variant="h4" component="h1" gutterBottom align="center">
+    <Box sx={{ py: 4 }} className="fade-in">
+      <Typography variant="h4" component="h1" gutterBottom align="center" sx={{ color: '#E5E7EB' }}>
         Finance Quiz
       </Typography>
-      <Typography variant="subtitle1" align="center" color="textSecondary" mb={4}>
+      <Typography variant="subtitle1" align="center" color="textSecondary" mb={4} sx={{ color: '#D1D5DB' }}>
         Question {currentQuestionIndex + 1} of {quiz.questions.length}
       </Typography>
 
-      <Card sx={{ maxWidth: 800, mx: 'auto', p: 3, mb: 3 }}>
+      <Card sx={{ 
+        maxWidth: 800, 
+        mx: 'auto', 
+        p: 3, 
+        mb: 3,
+        background: 'rgba(255, 255, 255, 0.1)',
+        backdropFilter: 'blur(12px)',
+        '-webkit-backdrop-filter': 'blur(12px)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        borderRadius: '16px',
+        boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+      }}>
         <CardContent>
-          <Typography variant="h6" gutterBottom>
+          <Typography variant="h6" gutterBottom sx={{ color: '#E5E7EB' }}>
             {questionWithOptions.question_text}
           </Typography>
 
@@ -183,8 +216,26 @@ const QuizPage = () => {
                   <FormControlLabel
                     key={idx}
                     value={option}
-                    control={<Radio />}
+                    control={
+                      <Radio 
+                        sx={{
+                          color: '#D1D5DB',
+                          '&.Mui-checked': {
+                            color: '#4F46E5',
+                          },
+                        }}
+                      />
+                    }
                     label={option}
+                    sx={{
+                      color: '#E5E7EB',
+                      mb: 1,
+                      borderRadius: '8px',
+                      p: 1,
+                      '&:hover': {
+                        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                      }
+                    }}
                   />
                 ))}
               </RadioGroup>
@@ -198,6 +249,15 @@ const QuizPage = () => {
           variant="outlined"
           onClick={handlePrevious}
           disabled={currentQuestionIndex === 0}
+          sx={{ 
+            color: '#4F46E5', 
+            borderColor: 'rgba(79, 70, 229, 0.5)',
+            background: 'rgba(79, 70, 229, 0.1)',
+            backdropFilter: 'blur(10px)',
+            '-webkit-backdrop-filter': 'blur(10px)',
+            borderRadius: '12px',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+          }}
         >
           Previous
         </Button>
@@ -207,6 +267,14 @@ const QuizPage = () => {
             variant="contained"
             onClick={handleNext}
             disabled={!selectedValue}
+            sx={{ 
+              background: 'linear-gradient(45deg, #4F46E5, #06B6D4)', 
+              color: 'white',
+              '&:hover': {
+                transform: 'translateY(-2px)',
+                boxShadow: '0 8px 25px rgba(79, 70, 229, 0.4)',
+              }
+            }}
           >
             Next
           </Button>
@@ -216,6 +284,14 @@ const QuizPage = () => {
             color="secondary"
             onClick={handleSubmit}
             disabled={!selectedValue || submitting}
+            sx={{ 
+              background: 'linear-gradient(45deg, #06B6D4, #22C55E)', 
+              color: 'white',
+              '&:hover': {
+                transform: 'translateY(-2px)',
+                boxShadow: '0 8px 25px rgba(6, 182, 212, 0.4)',
+              }
+            }}
           >
             {submitting ? 'Submitting...' : 'Submit Quiz'}
           </Button>

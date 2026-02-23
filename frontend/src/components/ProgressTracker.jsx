@@ -91,52 +91,101 @@ const ProgressTracker = () => {
     <Grid container spacing={3}>
       {/* Stats Overview */}
       <Grid item xs={12} md={3}>
-        <Paper elevation={2}>
+        <Paper 
+          elevation={0}
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h6" gutterBottom>Overall Performance</Typography>
-            <Typography variant="h4" color="primary">{progressData.average_score}%</Typography>
-            <Typography variant="body2">Average Score</Typography>
+            <Typography variant="h6" gutterBottom sx={{ color: '#E5E7EB' }}>Overall Performance</Typography>
+            <Typography variant="h4" color="primary" sx={{ color: '#4F46E5' }}>{progressData.average_score}%</Typography>
+            <Typography variant="body2" sx={{ color: '#D1D5DB' }}>Average Score</Typography>
           </CardContent>
         </Paper>
       </Grid>
       <Grid item xs={12} md={3}>
-        <Paper elevation={2}>
+        <Paper 
+          elevation={0}
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h6" gutterBottom>Best Score</Typography>
-            <Typography variant="h4" color="secondary">{progressData.best_score}%</Typography>
-            <Typography variant="body2">Highest Achievement</Typography>
+            <Typography variant="h6" gutterBottom sx={{ color: '#E5E7EB' }}>Best Score</Typography>
+            <Typography variant="h4" color="secondary" sx={{ color: '#06B6D4' }}>{progressData.best_score}%</Typography>
+            <Typography variant="body2" sx={{ color: '#D1D5DB' }}>Highest Achievement</Typography>
           </CardContent>
         </Paper>
       </Grid>
       <Grid item xs={12} md={3}>
-        <Paper elevation={2}>
+        <Paper 
+          elevation={0}
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h6" gutterBottom>Quizzes Taken</Typography>
-            <Typography variant="h4" color="success.main">{progressData.total_attempts}</Typography>
-            <Typography variant="body2">Total Attempts</Typography>
+            <Typography variant="h6" gutterBottom sx={{ color: '#E5E7EB' }}>Quizzes Taken</Typography>
+            <Typography variant="h4" color="success.main" sx={{ color: '#22C55E' }}>{progressData.total_attempts}</Typography>
+            <Typography variant="body2" sx={{ color: '#D1D5DB' }}>Total Attempts</Typography>
           </CardContent>
         </Paper>
       </Grid>
       <Grid item xs={12} md={3}>
-        <Paper elevation={2}>
+        <Paper 
+          elevation={0}
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h6" gutterBottom>Topics Covered</Typography>
-            <Typography variant="h4" color="info.main">{sortedTopics.length}</Typography>
-            <Typography variant="body2">Knowledge Areas</Typography>
+            <Typography variant="h6" gutterBottom sx={{ color: '#E5E7EB' }}>Topics Covered</Typography>
+            <Typography variant="h4" color="info.main" sx={{ color: '#06B6D4' }}>{sortedTopics.length}</Typography>
+            <Typography variant="body2" sx={{ color: '#D1D5DB' }}>Knowledge Areas</Typography>
           </CardContent>
         </Paper>
       </Grid>
 
       {/* Topic Mastery */}
       <Grid item xs={12}>
-        <Card>
+        <Card 
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h5" gutterBottom>Topic Mastery</Typography>
+            <Typography variant="h5" gutterBottom sx={{ color: '#E5E7EB' }}>Topic Mastery</Typography>
             {sortedTopics.map((item, index) => (
               <Box key={item.topic} mb={2}>
                 <Box display="flex" justifyContent="space-between" mb={1}>
-                  <Typography variant="body1">{item.topic}</Typography>
-                  <Typography variant="body2">{item.average_score}%</Typography>
+                  <Typography variant="body1" sx={{ color: '#E5E7EB' }}>{item.topic}</Typography>
+                  <Typography variant="body2" sx={{ color: '#D1D5DB' }}>{item.average_score}%</Typography>
                 </Box>
                 <LinearProgress 
                   variant="determinate" 
@@ -144,14 +193,14 @@ const ProgressTracker = () => {
                   sx={{ 
                     height: 10,
                     borderRadius: 5,
-                    backgroundColor: 'rgba(0,0,0,0.1)',
+                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     '& .MuiLinearProgress-bar': {
-                      backgroundColor: item.average_score >= 80 ? '#4caf50' : 
-                                      item.average_score >= 60 ? '#ff9800' : '#f44336'
+                      backgroundColor: item.average_score >= 80 ? '#22C55E' : 
+                                      item.average_score >= 60 ? '#06B6D4' : '#EF4444'
                     }
                   }} 
                 />
-                <Typography variant="caption" color="textSecondary">
+                <Typography variant="caption" color="textSecondary" sx={{ color: '#D1D5DB' }}>
                   {item.attempt_count} attempts
                 </Typography>
               </Box>
@@ -162,17 +211,29 @@ const ProgressTracker = () => {
 
       {/* Recent Activity */}
       <Grid item xs={12} md={6}>
-        <Card>
+        <Card 
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h5" gutterBottom>Recent Activity</Typography>
+            <Typography variant="h5" gutterBottom sx={{ color: '#E5E7EB' }}>Recent Activity</Typography>
             <List>
               {progressData.recent_performance && progressData.recent_performance.slice(0, 5).map((activity, index) => (
-                <ListItem key={index} divider>
+                <ListItem key={index} divider sx={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
                   <ListItemAvatar>
                     <Avatar 
                       sx={{
-                        backgroundColor: activity.score >= 80 ? '#4caf50' : 
-                                        activity.score >= 60 ? '#ff9800' : '#f44336'
+                        backgroundColor: activity.score >= 80 ? '#22C55E' : 
+                                        activity.score >= 60 ? '#06B6D4' : '#EF4444',
+                        backdropFilter: 'blur(10px)',
+                        '-webkit-backdrop-filter': 'blur(10px)',
+                        border: '1px solid rgba(255, 255, 255, 0.2)',
                       }}
                     >
                       {activity.score}%
@@ -180,7 +241,9 @@ const ProgressTracker = () => {
                   </ListItemAvatar>
                   <ListItemText
                     primary={`Quiz ${activity.quiz_id}`}
+                    primaryTypographyProps={{ sx: { color: '#E5E7EB' } }}
                     secondary={`Score: ${activity.score}% • Time: ${Math.floor(activity.time_spent / 60)}m ${activity.time_spent % 60}s`}
+                    secondaryTypographyProps={{ sx: { color: '#D1D5DB' } }}
                   />
                 </ListItem>
               ))}
@@ -191,10 +254,19 @@ const ProgressTracker = () => {
 
       {/* Recommendations */}
       <Grid item xs={12} md={6}>
-        <Card>
+        <Card 
+          sx={{
+            background: 'rgba(255, 255, 255, 0.1)',
+            backdropFilter: 'blur(12px)',
+            '-webkit-backdrop-filter': 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          }}
+        >
           <CardContent>
-            <Typography variant="h5" gutterBottom>Learning Recommendations</Typography>
-            <Typography variant="body2" color="textSecondary" mb={2}>
+            <Typography variant="h5" gutterBottom sx={{ color: '#E5E7EB' }}>Learning Recommendations</Typography>
+            <Typography variant="body2" color="textSecondary" mb={2} sx={{ color: '#D1D5DB' }}>
               Based on your performance, here are suggested focus areas:
             </Typography>
             <Box>
@@ -204,13 +276,22 @@ const ProgressTracker = () => {
                   label={`${item.topic} (${item.average_score}%)`} 
                   color={item.average_score >= 80 ? 'success' : item.average_score >= 60 ? 'warning' : 'error'} 
                   variant="outlined" 
-                  sx={{ mr: 1, mb: 1 }} 
+                  sx={{ 
+                    mr: 1, 
+                    mb: 1,
+                    background: item.average_score >= 80 ? 'rgba(34, 197, 94, 0.2)' :
+                                item.average_score >= 60 ? 'rgba(6, 182, 212, 0.2)' : 'rgba(239, 68, 68, 0.2)',
+                    color: item.average_score >= 80 ? '#22C55E' :
+                           item.average_score >= 60 ? '#06B6D4' : '#EF4444',
+                    border: item.average_score >= 80 ? '1px solid rgba(34, 197, 94, 0.3)' :
+                           item.average_score >= 60 ? '1px solid rgba(6, 182, 212, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
+                  }} 
                 />
               ))}
             </Box>
             
-            <Typography variant="h6" mt={3} gutterBottom>Focus Areas</Typography>
-            <Typography variant="body2">
+            <Typography variant="h6" mt={3} gutterBottom sx={{ color: '#E5E7EB' }}>Focus Areas</Typography>
+            <Typography variant="body2" sx={{ color: '#D1D5DB' }}>
               {sortedTopics.length > 0 && sortedTopics[sortedTopics.length - 1]?.topic
                 ? `Your weakest area is ${sortedTopics[sortedTopics.length - 1].topic}. Focus on improving this area first.`
                 : 'Consider reviewing fundamental concepts to strengthen your foundation.'}

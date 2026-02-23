@@ -92,15 +92,19 @@ async def generate_quiz(request: QuizGenerationRequest):
 @router.post("/submit/{quiz_id}", response_model=QuizResultResponse)
 async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
     """Submit quiz answers and get results"""
-    print(f"Submitting quiz {quiz_id}")
+    print(f"=== Quiz Submission Debug ===")
+    print(f"Quiz ID: {quiz_id}")
     print(f"Available quizzes: {list(quiz_storage.keys())}")
     print(f"Request data: {request}")
+    print(f"Request answers: {request.answers}")
     
     if quiz_id not in quiz_storage:
-        print(f"Quiz {quiz_id} not found in storage")
+        print(f"ERROR: Quiz {quiz_id} not found in storage")
         raise HTTPException(status_code=404, detail="Quiz not found")
     
     quiz_attempt = quiz_storage[quiz_id]
+    print(f"Found quiz attempt: {quiz_attempt.id}")
+    print(f"Quiz questions: {len(quiz_attempt.questions)}")
     
     try:
         answers_feedback = []
@@ -110,6 +114,7 @@ async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
         print(f"Processing {len(request.answers)} answers")
         for answer_submission in request.answers:
             print(f"Processing answer for question {answer_submission.question_id}: {answer_submission.user_answer}")
+            
             # Find the corresponding question
             question = next(
                 (q for q in quiz_attempt.questions if q.id == answer_submission.question_id),
@@ -117,14 +122,15 @@ async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
             )
             
             if not question:
-                print(f"Question {answer_submission.question_id} not found")
+                print(f"WARNING: Question {answer_submission.question_id} not found")
                 continue
+            
             print(f"Found question: {question.question_text}")
+            print(f"Correct answer should be: {question.correct_answer}")
             
             # Evaluate answer using LLM
-            print(f"Evaluating answer: {answer_submission.user_answer}")
-            print(f"Correct answer should be: {question.correct_answer}")
             try:
+                print(f"Evaluating answer: {answer_submission.user_answer}")
                 evaluation = llm_client.evaluate_answer(
                     question,
                     answer_submission.user_answer
@@ -133,10 +139,10 @@ async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
             except Exception as e:
                 print(f"Error during evaluation: {e}")
                 # Fallback evaluation
-                is_correct = answer_submission.user_answer.strip().lower() == question.correct_answer.strip().lower()
+                is_correct = str(answer_submission.user_answer).strip().lower() == str(question.correct_answer).strip().lower()
                 evaluation = {
                     "is_correct": is_correct,
-                    "explanation": "Answer evaluated using simple string comparison due to API quota limits",
+                    "explanation": "Answer evaluated using simple string comparison due to API issues",
                     "correct_concepts": [],
                     "missing_concepts": [],
                     "confidence_score": 1.0 if is_correct else 0.0
@@ -167,6 +173,7 @@ async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
             
             if answer.is_correct:
                 correct_count += 1
+            print(f"Answer processed. Correct: {answer.is_correct}")
         
         # Calculate final score
         total_questions = len(quiz_attempt.questions)
@@ -176,6 +183,8 @@ async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
         # Calculate time spent (simplified)
         time_spent = int((quiz_attempt.completed_at - quiz_attempt.started_at).total_seconds())
         quiz_attempt.time_spent = time_spent
+        
+        print(f"Quiz completed. Score: {quiz_attempt.score}%, Correct: {correct_count}/{total_questions}")
         
         return QuizResultResponse(
             quiz_id=quiz_id,
@@ -188,6 +197,9 @@ async def submit_quiz(quiz_id: str, request: QuizSubmissionRequest):
         )
         
     except Exception as e:
+        print(f"ERROR in quiz submission: {str(e)}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Error processing quiz submission: {str(e)}")
 
 @router.get("/{quiz_id}")
